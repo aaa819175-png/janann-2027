@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>رأس السنة 2027 — جنان</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#2b1130 0%,#120914 65%);color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;overflow-x:hidden}
+    .sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .sp{position:absolute;top:-24px;color:rgba(255,148,196,.45);animation:fall linear infinite;user-select:none}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+    .card{position:relative;z-index:1;width:100%;max-width:500px;background:rgba(31,16,36,.95);border:1px solid #4c2659;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+    .badge{display:inline-block;background:rgba(255,77,141,.16);border:1px solid rgba(255,77,141,.45);color:#ff9ec4;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px}
+    h1,h2{margin:0 0 10px;font-size:22px;line-height:1.35}
+    p{margin:0 0 14px;color:#ead9f0;line-height:1.75}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+    .cd-box{background:#2a1532;border:1px solid #4a2657;border-radius:14px;padding:10px 6px;text-align:center}
+    .cd-num{font-size:20px;font-weight:800;color:#ff7eb9}
+    .cd-lbl{font-size:11px;color:#d6bfd9;margin-top:2px}
+    .prog{height:7px;background:#2f1838;border-radius:999px;overflow:hidden;margin-bottom:14px}
+    .prog > span{display:block;height:100%;background:linear-gradient(90deg,#ff4d8d,#ffa3c9);transition:width .35s ease}
+    .opts{display:grid;gap:9px;margin-bottom:12px}
+    button{width:100%;padding:13px 15px;border-radius:13px;border:0;background:linear-gradient(135deg,#ff4d8d,#e03276);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s ease,opacity .2s ease}
+    button:hover{transform:translateY(-1px)}
+    button.sec{background:#341b3d}
+    .fb{padding:12px 14px;border-radius:13px;margin:10px 0 14px;font-weight:700;display:none;line-height:1.5}
+    .ok{background:#153b2b;color:#8ef5c2;border:1px solid #2b7a57}
+    .bad{background:#471824;color:#ff9ab2;border:1px solid #96324b}
+    .photo{width:100%;max-height:390px;object-fit:cover;border-radius:18px;margin:10px 0;display:block;border:1px solid rgba(255,148,196,.45);box-shadow:0 14px 36px rgba(255,77,141,.22)}
+    .ghazal{background:rgba(255,126,185,.1);border:1px solid rgba(255,158,196,.32);border-radius:16px;padding:14px 16px;margin:12px 0 16px;text-align:center;color:#ffe6f2;font-size:15.5px;line-height:1.9}
+
+    /* القلب الزهري الكبير الدوّار والمليان كلمات */
+    .heart-stage{position:relative;display:flex;align-items:center;justify-content:center;margin:16px 0 20px;padding:14px 0;min-height:420px}
+    .heart-glow{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(255,143,196,.58) 0%,rgba(255,143,196,0) 72%);animation:pinkGlow 1.5s ease-in-out infinite;pointer-events:none}
+    .heart-spinner{position:relative;z-index:1;width:430px;max-width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;animation:spinHeart 18s linear infinite}
+    .heart-beat{width:100%;height:100%;display:flex;align-items:center;justify-content:center;animation:pinkBeat 1.25s cubic-bezier(.22,1,.36,1) infinite}
+    .heart-svg{width:100%;height:100%;filter:drop-shadow(0 14px 36px rgba(255,110,175,.65))}
+    .love-word{fill:#fff9fc;font-weight:800;animation:softPulse 2.2s ease-in-out infinite}
+    @keyframes spinHeart{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes pinkBeat{0%{transform:scale(1)}14%{transform:scale(1.08)}28%{transform:scale(.98)}42%{transform:scale(1.05)}70%{transform:scale(1)}100%{transform:scale(1)}}
+    @keyframes pinkGlow{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.16);opacity:1}}
+    @keyframes softPulse{0%,100%{opacity:.72}50%{opacity:1}}
+
+    .letter{background:#26122d;border:1px solid #4d265b;border-radius:18px;padding:18px;max-height:430px;overflow-y:auto;font-size:15.5px;line-height:2.05;color:#f6e8fb;margin-bottom:14px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .row button{flex:1;min-width:140px}
+    .hint{font-size:13px;color:#ffd0e2;background:#2c1434;border:1px dashed #7a3562;padding:10px;border-radius:12px;margin:8px 0 12px}
+    .toast{margin-top:10px;font-size:13px;color:#8ef5c2;text-align:center;min-height:18px}
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="card" id="app"></div>
+
+  <script>
+    const PHOTO_URL = "https://i.postimg.cc/8PT7p589/lana-jpg.jpg";
+    const FALLBACK_PHOTOS = ["lana-jpg.jpg", "lana.jpg", "lana.png"];
+
+    // عدّل هالقائمة لأي كلمات رومانسية بدك إياها تظهر داخل القلب الدوّار
+    const HEART_WORDS = [
+      "بحبك", "يا عمري", "حبيبتي", "روحي", "نبضي", "عيوني",
+      "عشقي", "غرامي", "جنّتي", "هوائي", "أغلى ما أملك", "إلى الأبد",
+      "أميرتي", "سكني", "دنيتي", "أحلى صدفة", "نور عيني", "يا قلبي"
+    ];
+
+    const Q = [
+      { q:"متى أول تاريخ اعترفنا لبعض بحب بعض يا جنان؟", opts:["11/9/2026","1/9/2026","22/5/2026","11/11/2026"], ans:0,
+        ok:"صح ✅ يا جنان! ذاكرتك شغالة وبتجنني، كملي بنفس القوة.",
+        bad:"غلط ❌ وين راحت الذاكرة يا جنان؟ التاريخ كان 11/9/2026، ركزي شوي!" },
+      { q:"إحنا محتارين نسافر وين مع بالي وإسطنبول؟", opts:["تايلاند","المالديف","اليابان","ماليزيا"], ans:0,
+        ok:"صح ✅ تايلاند بالصدارة! رحلة العمر إلك يا جنان.",
+        bad:"غلط ❌ لا يا جنان، الجواب تايلاند! شدي حيلك بالسؤال الجاي." },
+      { q:"كم ولد حابين نجيب إن شاء الله؟", opts:["2","1","4","5"], ans:0,
+        ok:"صح ✅ اثنين يا جنان، رقم مرتب وعلى قدنا.",
+        bad:"غلط ❌ شو هالمبالغة يا جنان؟ الجواب 2، اصحي!" },
+      { q:"شو أسماء أولادنا؟", opts:["آدم وجنان","آدم ولنا","عمر وجنان","آدم ونور"], ans:0,
+        ok:"صح ✅ آدم وجنان! أحلى اسمين بالدنيا يا جنان.",
+        bad:"غلط ❌ ركزي بالكسرة والفتحة يا جنان، الجواب آدم وجنان!" },
+      { q:"سؤال زنخ: شو أكثر أكلة أنا بحبها؟ (بدي أشوفك عارفة)", opts:["مقلوبة","منسف","شاورما","بيتزا"], ans:0,
+        ok:"صح ✅ مقلوبة! أثبتي إنك فاهمتني يا جنان.",
+        bad:"غلط ❌ حكيتلك زنخ ورسبتي فيه يا جنان! الجواب مقلوبة." }
+    ];
+
+    let i = 0, score = 0, fbIdx = 0, cdTimer = null, customPhoto = "";
+    const app = document.getElementById("app");
+
+    const spWrap = document.getElementById("sparkles");
+    for(let k=0;k<18;k++){
+      const s = document.createElement("div");
+      s.className = "sp";
+      s.textContent = k % 2 === 0 ? "♥" : "✦";
+      s.style.left = Math.random()*100 + "%";
+      s.style.fontSize = (12 + Math.random()*14) + "px";
+      s.style.animationDuration = (7 + Math.random()*8) + "s";
+      s.style.animationDelay = (-Math.random()*10) + "s";
+      spWrap.appendChild(s);
+    }
+
+    function renderIntro(){
+      app.innerHTML = `
+        <div class="badge">✨ مفاجأة رأس السنة 2027</div>
+        <h1>أهلاً بأحلى جنان في الدنيا ♥</h1>
+        <p>
+          هاي الصفحة معمولة خصيصاً إلك بمناسبة دخول <strong>2027</strong>. قبل ما نوصل للرسالة والمفاجأة، في قدامك اختبار صغير من 5 أسئلة نشوف فيه قد إش حافظتني.
+        </p>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">أيام</div></div>
+          <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">ساعات</div></div>
+          <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">دقائق</div></div>
+          <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">ثواني</div></div>
+        </div>
+        <button onclick="startQuiz()">ابدئي الأسئلة هسا</button>
+      `;
+      updateCountdown();
+      clearInterval(cdTimer);
+      cdTimer = setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown(){
+      const target = new Date("2027-01-01T00:00:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = String(v).padStart(2,"0"); };
+      set("d", d); set("h", h); set("m", m); set("s", s);
+    }
+
+    window.startQuiz = () => {
+      clearInterval(cdTimer);
+      i = 0; score = 0;
+      renderQ();
+    };
+
+    function renderQ(){
+      const item = Q[i];
+      const pct = ((i) / Q.length) * 100;
+      app.innerHTML = `
+        <div class="prog"><span style="width:${pct}%"></span></div>
+        <p style="opacity:.85">سؤال ${i+1} من ${Q.length} — النتيجة: ${score}</p>
+        <h2>${item.q}</h2>
+        <div class="opts">${item.opts.map((o,idx)=>`<button class="sec" onclick="pick(${idx})">${o}</button>`).join("")}</div>
+        <div id="fb" class="fb"></div>
+        <button id="nextBtn" style="display:none" onclick="nextQ()">${i === Q.length - 1 ? "كملي للمفاجأة" : "التالي"}</button>
+      `;
+    }
+
+    window.pick = (idx) => {
+      const item = Q[i], fb = document.getElementById("fb");
+      const ok = idx === item.ans;
+      if(ok) score++;
+      fb.className = "fb " + (ok ? "ok" : "bad");
+      fb.textContent = ok ? item.ok : item.bad;
+      fb.style.display = "block";
+      document.getElementById("nextBtn").style.display = "block";
+    };
+
+    window.nextQ = () => {
+      i++;
+      if(i < Q.length) renderQ();
+      else renderAsk1();
+    };
+
+    function renderAsk1(){
+      app.innerHTML = `
+        <div class="badge">♥ سؤال أخير قبل الكشف</div>
+        <h2>حابب تعرفي مين هي أجمل أنثى في العالم؟</h2>
+        <p>جاوبي بصراحة ولا تترددي…</p>
+        <button onclick="renderAsk2()">آه</button>
+      `;
+    }
+
+    function renderAsk2(){
+      app.innerHTML = `
+        <div class="badge">😏 تأكيد</div>
+        <h2>متأكدة؟</h2>
+        <p>ترى ما في رجعة بعد هالكبسة، رح تشوفي شي بياخد العقل.</p>
+        <button onclick="renderReveal()">آه</button>
+      `;
+    }
+
+    function renderReveal(){
+      fbIdx = 0;
+      const src = customPhoto || PHOTO_URL;
+      app.innerHTML = `
+        <h2>أجمل أنثى في العالم ♥</h2>
+        <img id="img" class="photo" src="${src}" alt="جنان" onerror="tryFallback(this)" />
+        <p id="photoMsg" style="text-align:center;font-weight:bold;color:#ff7eb9;margin-top:8px">هي جنان وبدون أي نقاش! 😍</p>
+        <div class="hint" id="photoDiag" style="display:none">الصورة مش متاحة حالياً من الرابط.</div>
+        <div class="ghazal">
+          آه كذا… شوفوا هالعيون اللي بتسحب الروح من مكانها، وهالضحكة اللي لو مرت على الدنيا كلها بتصير ربيع.
+          فيها رقة ما بتنشاف مرتين، ونظرة بتخلي أي قلب ينسى تعبه بثانية. كل تفصيل فيها معمول بعناية كأنها قصيدة انكتبت على مهل.
+        </div>
+        <button onclick="renderHeart()">شوفي القلب الزهري الدوّار</button>
+      `;
+    }
+
+    window.tryFallback = (imgEl) => {
+      if(customPhoto) return;
+      if(fbIdx < FALLBACK_PHOTOS.length){
+        imgEl.src = FALLBACK_PHOTOS[fbIdx++];
+      }else{
+        imgEl.style.display = "none";
+        document.getElementById("photoMsg").textContent = "اختفت الصورة أو انتهت صلاحيتها";
+        document.getElementById("photoDiag").style.display = "block";
+      }
+    };
+
+    function buildHeartWordsSvg(){
+      // نقاط موزعة بكثافة داخل حدود القلب (480x440)
+      const coords = [
+        [155,105,-14,15],[240,118,0,20],[325,105,14,15],
+        [112,155,-10,14],[182,158,-4,16],[240,164,0,18],[298,158,4,16],[368,155,10,14],
+        [120,205,-6,15],[185,208,3,16],[240,212,0,19],[295,208,-3,16],[360,205,6,15],
+        [148,255,-4,15],[206,258,2,16],[274,258,-2,16],[332,255,4,15],
+        [182,302,-3,15],[240,306,0,17],[298,302,3,15],
+        [214,348,-2,14],[266,348,2,14],[240,386,0,14]
+      ];
+      return coords.map(([x,y,rot,sz], idx) => {
+        const word = HEART_WORDS[idx % HEART_WORDS.length];
+        const delay = (idx * 0.14).toFixed(2);
+        return `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" class="love-word" style="animation-delay:${delay}s" transform="rotate(${rot} ${x} ${y})">${word}</text>`;
+      }).join("");
+    }
+
+    function renderHeart(){
+      app.innerHTML = `
+        <h2>♥ قلبي يدور وينبض لكِ ♥</h2>
+        <div class="heart-stage">
+          <div class="heart-glow"></div>
+          <div class="heart-spinner">
+            <div class="heart-beat">
+              <svg class="heart-svg" viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="قلب زهري كبير يدور ومليان كلمات حب">
+                <defs>
+                  <radialGradient id="pinkHeart" cx="45%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#ffc9e3"/>
+                    <stop offset="50%" stop-color="#ff78b6"/>
+                    <stop offset="100%" stop-color="#e34790"/>
+                  </radialGradient>
+                  <clipPath id="pinkClip">
+                    <path d="M240 412 C240 412 30 276 30 132 C30 62 86 18 148 18 C192 18 224 42 240 74 C256 42 288 18 332 18 C394 18 450 62 450 132 C450 276 240 412 240 412 Z"/>
+                  </clipPath>
+                </defs>
+                <path d="M240 412 C240 412 30 276 30 132 C30 62 86 18 148 18 C192 18 224 42 240 74 C256 42 288 18 332 18 C394 18 450 62 450 132 C450 276 240 412 240 412 Z" fill="url(#pinkHeart)" stroke="#ffeaf4" stroke-width="6"/>
+                <g clip-path="url(#pinkClip)">
+                  ${buildHeartWordsSvg()}
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button onclick="renderFinal()">اقرأي رسالة رأس السنة الطويلة</button>
+      `;
+    }
+
+    function renderFinal(){
+      const msg = `جبتي ${score} من ${Q.length} في اختبار 2027 يا جنان! كل عام وأنتِ بخير يا روحي — من ليث ♥`;
+      app.innerHTML = `
+        <div class="badge">🎆 2027</div>
+        <h2>كل عام وأنتِ بخير يا جنان</h2>
+        <div class="letter">
+          جبتي <strong>${score} من ${Q.length}</strong> في الاختبار يا جنان، وبكل الحالات إنتِ الفايزة بقلبي من أول يوم.<br><br>
+          يا جنان، وأنا بكتب لك هالسطور على أعتاب سنة جديدة، بحس إن الكلام صغير قدام اللي بقلبي إلك.<br>
+          إنتِ مش مجرد شخص مرّ بحياتي أو تاريخ انكتب على الورق؛ إنتِ الطمأنينة اللي برجع لها لما الدنيا بتتعبني.<br>
+          في كل مرة بسمع فيها صوتك أو بتذكر ضحكتك، بحس إن في شي جواي بيترتب وبيرتاح.<br>
+          سنة 2026 خلصت بكل تفاصيلها، حلوها ومرّها، وأجمل شي فيها إني عرفتك وحبيتك.<br>
+          واليوم ونحنا داخلين على 2027، أمنيتي الأولى والأخيرة إنو ربنا يحفظك ويخليكي ويجمعنا سوا على خير.<br>
+          بدي سنة جديدة مليانة أخبار حلوة، وضحكات ما بتوقف، وأيام تشبه قلبك الطيب.<br>
+          بدي نكبر سوا، ونحلم سوا، ونحقق كل اللي رسمناه خطوة ورا خطوة بدون ما نمل.<br>
+          بدي نلف العالم ونعيش لحظات تضل محفورة بذاكرتنا طول العمر.<br>
+          وبدي إياكي تعرفي دايماً إنو مهما كبرت المسؤوليات أو تغيرت الظروف، مكانتك بقلبي ثابتة وما بتتزحزح.<br>
+          لو الدنيا وقفت بوجهي، وجودك لحاله كافي يعطيني سبب أكمل وأضحك وأحارب.<br>
+          شكراً على صبرك، وعلى حنيتك، وعلى كل لحظة كنتِ فيها سند وفرحة.<br>
+          سنة سعيدة عليكي يا روحي، ويا رب تكون 2027 بداية كل خير إلك ولنا سوا.<br><br>
+          من ليث بكل الحب ♥
+        </div>
+        <div class="row">
+          <button onclick="copyResult('${msg.replace(/'/g,"\\'")}')">انسخي النتيجة</button>
+          <button class="sec" onclick="renderIntro()">إعادة من البداية</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      `;
+    }
+
+    window.copyResult = (text) => {
+      navigator.clipboard?.writeText(text).then(()=>{
+        document.getElementById("toast").textContent = "تم نسخ النتيجة ✅";
+      }).catch(()=>{
+        document.getElementById("toast").textContent = "ما قدر ينسخ تلقائياً، انسخيها يدوي";
+      });
+    };
+
+    renderIntro();
+  </script>
+</body>
+</html>
